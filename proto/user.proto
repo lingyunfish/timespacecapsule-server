@@ -1,0 +1,75 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+import "common.proto";
+
+// 用户服务
+service UserService {
+  // 微信登录
+  rpc Login(LoginRequest) returns (LoginResponse);
+  
+  // 获取用户信息
+  rpc GetUserInfo(GetUserInfoRequest) returns (GetUserInfoResponse);
+  
+  // 更新用户信息
+  rpc UpdateUser(UpdateUserRequest) returns (UpdateUserResponse);
+  
+  // 获取用户统计
+  rpc GetUserStats(GetUserStatsRequest) returns (GetUserStatsResponse);
+}
+
+// 登录请求
+message LoginRequest {
+  string code = 1;
+}
+
+// 登录响应
+message LoginResponse {
+  CommonResponse common = 1;
+  string token = 2;
+  UserInfo user_info = 3;
+}
+
+// 获取用户信息请求
+message GetUserInfoRequest {
+  string token = 1;
+}
+
+// 获取用户信息响应
+message GetUserInfoResponse {
+  CommonResponse common = 1;
+  UserInfo user_info = 2;
+}
+
+// 更新用户信息请求
+message UpdateUserRequest {
+  string token = 1;
+  string nick_name = 2;
+  string avatar_url = 3;
+}
+
+// 更新用户信息响应
+message UpdateUserResponse {
+  CommonResponse common = 1;
+}
+
+// 获取用户统计请求
+message GetUserStatsRequest {
+  string token = 1;
+}
+
+// 用户统计信息
+message UserStats {
+  int32 publish_count = 1;
+  int32 like_count = 2;
+  int32 visit_count = 3;
+}
+
+// 获取用户统计响应
+message GetUserStatsResponse {
+  CommonResponse common = 1;
+  UserStats stats = 2;
+}

@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+// 通用响应格式
+message CommonResponse {
+  int32 code = 1;
+  string message = 2;
+}
+
+// 用户信息
+message UserInfo {
+  string id = 1;
+  string open_id = 2;
+  string nick_name = 3;
+  string avatar_url = 4;
+  int32 gender = 5;
+  string city = 6;
+  string province = 7;
+  string country = 8;
+  string create_time = 9;
+}
+
+// 地点信息
+message Location {
+  string id = 1;
+  string name = 2;
+  string address = 3;
+  double latitude = 4;
+  double longitude = 5;
+  int32 photo_count = 6;
+  string description = 7;
+  string cover_image = 8;
+  repeated Photo photos = 9;
+}
+
+// 照片信息
+message Photo {
+  string id = 1;
+  string thumbnail = 2;
+  string original_url = 3;
+}
+
+// 记忆信息
+message Memory {
+  string id = 1;
+  string thumbnail = 2;
+  string original_url = 3;
+  string description = 4;
+  Author author = 5;
+  int32 likes = 6;
+  int32 comments = 7;
+  bool is_liked = 8;
+  string time_ago = 9;
+  string publish_time = 10;
+}
+
+// 作者信息
+message Author {
+  string id = 1;
+  string name = 2;
+  string avatar = 3;
+}
+
+// 评论信息
+message Comment {
+  string id = 1;
+  Author author = 2;
+  string content = 3;
+  string time_ago = 4;
+  string create_time = 5;
+}
+
+// 分页信息
+message PageInfo {
+  int32 page = 1;
+  int32 page_size = 2;
+  bool has_more = 3;
+}

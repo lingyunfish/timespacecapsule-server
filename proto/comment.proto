@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+import "common.proto";
+
+// 评论服务
+service CommentService {
+  // 获取评论列表
+  rpc GetComments(GetCommentsRequest) returns (GetCommentsResponse);
+  
+  // 发表评论
+  rpc CreateComment(CreateCommentRequest) returns (CreateCommentResponse);
+  
+  // 删除评论
+  rpc DeleteComment(DeleteCommentRequest) returns (DeleteCommentResponse);
+}
+
+// 获取评论列表请求
+message GetCommentsRequest {
+  string memory_id = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+// 获取评论列表响应
+message GetCommentsResponse {
+  CommonResponse common = 1;
+  repeated Comment comments = 2;
+}
+
+// 创建评论请求
+message CreateCommentRequest {
+  string token = 1;
+  string memory_id = 2;
+  string content = 3;
+}
+
+// 创建评论响应
+message CreateCommentResponse {
+  CommonResponse common = 1;
+  string comment_id = 2;
+}
+
+// 删除评论请求
+message DeleteCommentRequest {
+  string token = 1;
+  string comment_id = 2;
+}
+
+// 删除评论响应
+message DeleteCommentResponse {
+  CommonResponse common = 1;
+}

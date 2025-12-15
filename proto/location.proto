@@ -1,0 +1,73 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+import "common.proto";
+
+// 地点服务
+service LocationService {
+  // 获取附近记忆点
+  rpc GetNearbyLocations(GetNearbyLocationsRequest) returns (GetNearbyLocationsResponse);
+  
+  // 获取地点详情
+  rpc GetLocationDetail(GetLocationDetailRequest) returns (GetLocationDetailResponse);
+  
+  // 搜索地点
+  rpc SearchLocations(SearchLocationsRequest) returns (SearchLocationsResponse);
+  
+  // 创建新地点
+  rpc CreateLocation(CreateLocationRequest) returns (CreateLocationResponse);
+}
+
+// 获取附近记忆点请求
+message GetNearbyLocationsRequest {
+  double latitude = 1;
+  double longitude = 2;
+  int32 radius = 3; // 默认5000米
+}
+
+// 获取附近记忆点响应
+message GetNearbyLocationsResponse {
+  CommonResponse common = 1;
+  repeated Location locations = 2;
+}
+
+// 获取地点详情请求
+message GetLocationDetailRequest {
+  string location_id = 1;
+}
+
+// 获取地点详情响应
+message GetLocationDetailResponse {
+  CommonResponse common = 1;
+  Location location = 2;
+}
+
+// 搜索地点请求
+message SearchLocationsRequest {
+  string keyword = 1;
+}
+
+// 搜索地点响应
+message SearchLocationsResponse {
+  CommonResponse common = 1;
+  repeated Location locations = 2;
+}
+
+// 创建地点请求
+message CreateLocationRequest {
+  string token = 1;
+  string name = 2;
+  string address = 3;
+  double latitude = 4;
+  double longitude = 5;
+  string description = 6;
+}
+
+// 创建地点响应
+message CreateLocationResponse {
+  CommonResponse common = 1;
+  string location_id = 2;
+}

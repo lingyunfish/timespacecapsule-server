@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+import "common.proto";
+
+// 地理服务
+service GeoService {
+  // 逆地理编码
+  rpc ReverseGeocode(ReverseGeocodeRequest) returns (ReverseGeocodeResponse);
+  
+  // 验证用户位置
+  rpc VerifyLocation(VerifyLocationRequest) returns (VerifyLocationResponse);
+}
+
+// 逆地理编码请求
+message ReverseGeocodeRequest {
+  double latitude = 1;
+  double longitude = 2;
+}
+
+// 地理位置信息
+message GeoLocation {
+  string name = 1;
+  string address = 2;
+  string city = 3;
+  string district = 4;
+}
+
+// 逆地理编码响应
+message ReverseGeocodeResponse {
+  CommonResponse common = 1;
+  GeoLocation location = 2;
+}
+
+// 验证用户位置请求
+message VerifyLocationRequest {
+  double latitude = 1;      // 用户当前纬度
+  double longitude = 2;     // 用户当前经度
+  double target_lat = 3;    // 目标纬度
+  double target_lng = 4;    // 目标经度
+}
+
+// 位置验证结果
+message LocationVerification {
+  bool is_valid = 1;        // 是否在有效范围内
+  double distance = 2;      // 距离(米)
+  double max_distance = 3;  // 最大允许距离(米)
+}
+
+// 验证用户位置响应
+message VerifyLocationResponse {
+  CommonResponse common = 1;
+  LocationVerification verification = 2;
+}

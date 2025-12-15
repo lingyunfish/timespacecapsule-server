@@ -1,0 +1,114 @@
+syntax = "proto3";
+
+package timespacecapsule;
+
+option go_package = "timespacecapsule/proto";
+
+import "common.proto";
+
+// 记忆服务
+service MemoryService {
+  // 获取地点的记忆列表
+  rpc GetLocationMemories(GetLocationMemoriesRequest) returns (GetLocationMemoriesResponse);
+  
+  // 发布记忆
+  rpc PublishMemory(PublishMemoryRequest) returns (PublishMemoryResponse);
+  
+  // 获取记忆详情
+  rpc GetMemoryDetail(GetMemoryDetailRequest) returns (GetMemoryDetailResponse);
+  
+  // 点赞记忆
+  rpc LikeMemory(LikeMemoryRequest) returns (LikeMemoryResponse);
+  
+  // 取消点赞
+  rpc UnlikeMemory(UnlikeMemoryRequest) returns (UnlikeMemoryResponse);
+  
+  // 获取用户的记忆列表
+  rpc GetUserMemories(GetUserMemoriesRequest) returns (GetUserMemoriesResponse);
+}
+
+// 获取地点记忆列表请求
+message GetLocationMemoriesRequest {
+  string location_id = 1;
+  string filter = 2; // latest/popular/timeline/nearby
+  int32 page = 3;
+  int32 page_size = 4;
+}
+
+// 记忆列表
+message MemoryList {
+  repeated Memory photos = 1;
+  bool has_more = 2;
+}
+
+// 获取地点记忆列表响应
+message GetLocationMemoriesResponse {
+  CommonResponse common = 1;
+  MemoryList memory_list = 2;
+}
+
+// 发布记忆请求
+message PublishMemoryRequest {
+  string token = 1;
+  string image_url = 2;
+  string thumbnail = 3;
+  string description = 4;
+  double latitude = 5;
+  double longitude = 6;
+  string location_name = 7;
+  string location_address = 8;
+  string privacy_level = 9; // public/friends
+}
+
+// 发布记忆响应
+message PublishMemoryResponse {
+  CommonResponse common = 1;
+  string memory_id = 2;
+}
+
+// 获取记忆详情请求
+message GetMemoryDetailRequest {
+  string memory_id = 1;
+  string token = 2;
+}
+
+// 获取记忆详情响应
+message GetMemoryDetailResponse {
+  CommonResponse common = 1;
+  Memory memory = 2;
+}
+
+// 点赞记忆请求
+message LikeMemoryRequest {
+  string token = 1;
+  string memory_id = 2;
+}
+
+// 点赞记忆响应
+message LikeMemoryResponse {
+  CommonResponse common = 1;
+}
+
+// 取消点赞请求
+message UnlikeMemoryRequest {
+  string token = 1;
+  string memory_id = 2;
+}
+
+// 取消点赞响应
+message UnlikeMemoryResponse {
+  CommonResponse common = 1;
+}
+
+// 获取用户记忆列表请求
+message GetUserMemoriesRequest {
+  string token = 1;
+  int32 page = 2;
+  int32 page_size = 3;
+}
+
+// 获取用户记忆列表响应
+message GetUserMemoriesResponse {
+  CommonResponse common = 1;
+  MemoryList memory_list = 2;
+}
